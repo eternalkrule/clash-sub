@@ -1,0 +1,18 @@
+proxies:
+  - name: London-UK
+    type: ss
+    server: 46.250.254.170
+    port: 443
+    cipher: aes-256-gcm
+    password: "BedufgztHO3B5Kqe"
+    udp: true
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - London-UK
+      - DIRECT
+
+rules:
+  - MATCH,Proxy
